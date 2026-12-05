@@ -87,10 +87,36 @@ target_compile_definitions(kindling_record PRIVATE KINDLING_VERSION="${PROJECT_V
 kindling_warnings(kindling_record)
 
 # Saves: the World as a checksummed file, written atomically, with the previous
-# save kept. Kindling's own format for the MVP (see ARCHITECTURE.md).
-add_library(kindling_save STATIC src/save/save.cpp src/save/sha256.cpp)
+# save kept. Kindling's own format for the MVP (see ARCHITECTURE.md), whose
+# container now lives in Strata (modules/blobsave) for every game that uses it.
+# Only that module is fetched here, with SOURCE_SUBDIR, so the rules and tests
+# stay engine-free; KINDLING_BLOBSAVE_REF is its own pin, apart from the
+# engine's KINDLING_STRATA_REF below, so moving one never moves the other. A
+# local checkout: -DFETCHCONTENT_SOURCE_DIR_STRATA_BLOBSAVE=<path>.
+include(FetchContent)
+set(KINDLING_BLOBSAVE_REF "af5f0c72385f21e245e98d5dbbf6f93e41a21912" CACHE STRING
+    "Strata commit for modules/blobsave, the save container (a full commit SHA)")
+if(CMAKE_VERSION VERSION_LESS 3.18)
+  # No SOURCE_SUBDIR before CMake 3.18: fetch the checkout, add just the module.
+  FetchContent_Declare(strata_blobsave
+    GIT_REPOSITORY https://github.com/Preponderous-Software/strata.git
+    GIT_TAG ${KINDLING_BLOBSAVE_REF})
+  FetchContent_GetProperties(strata_blobsave)
+  if(NOT strata_blobsave_POPULATED)
+    FetchContent_Populate(strata_blobsave)
+    add_subdirectory(${strata_blobsave_SOURCE_DIR}/modules/blobsave ${strata_blobsave_BINARY_DIR})
+  endif()
+else()
+  FetchContent_Declare(strata_blobsave
+    GIT_REPOSITORY https://github.com/Preponderous-Software/strata.git
+    GIT_TAG ${KINDLING_BLOBSAVE_REF}
+    SOURCE_SUBDIR modules/blobsave)
+  FetchContent_MakeAvailable(strata_blobsave)
+endif()
+
+add_library(kindling_save STATIC src/save/save.cpp)
 target_include_directories(kindling_save PUBLIC src)
-target_link_libraries(kindling_save PUBLIC kindling_sim)
+target_link_libraries(kindling_save PUBLIC kindling_sim strata::blobsave)
 kindling_warnings(kindling_save)
 
 # The playtest probe (--playtest-out): state.json and events.jsonl for AI
@@ -103,7 +129,7 @@ kindling_warnings(kindling_playtest)
 
 if(KINDLING_BUILD_TESTS)
   enable_testing()
-  foreach(t movement determinism targets geometry clean repair_furnish kindle playthrough saves save_playon playtest math grime settler items progress reach)
+  foreach(t movement determinism targets geometry clean repair_furnish kindle playthrough saves save_playon save_compat playtest math grime settler items progress reach)
     add_executable(test_${t} tests/test_${t}.cpp)
     target_link_libraries(test_${t} PRIVATE kindling_sim kindling_geometry kindling_record kindling_save kindling_playtest)
     target_include_directories(test_${t} PRIVATE tests)
@@ -117,6 +143,7 @@ if(KINDLING_BUILD_TESTS)
   # The frozen saves a released build wrote (tests/fixtures/README.md).
   target_compile_definitions(test_saves PRIVATE KINDLING_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures")
   target_compile_definitions(test_save_playon PRIVATE KINDLING_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures")
+  target_compile_definitions(test_save_compat PRIVATE KINDLING_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures")
 endif()
 
 # ---------------------------------------------------------------- the game on Strata

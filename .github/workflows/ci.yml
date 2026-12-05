@@ -80,6 +80,21 @@ jobs:
       - name: Tests
         run: ctest --test-dir build --output-on-failure
 
+  saves:
+    # Every committed save must load to the state it always loaded to. This job
+    # is what blocks a change (a Strata bump included) that would break a
+    # player's save; it needs no engine.
+    name: Save compatibility
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the save code and its tests (no engine)
+        run: |
+          cmake -S . -B build -DKINDLING_WITH_STRATA=OFF -DKINDLING_WARNINGS_AS_ERRORS=ON
+          cmake --build build -j4 --target test_saves test_save_playon test_save_compat test_determinism
+      - name: Every fixture loads as before (state, re-encoding, refusals, play-on and pinned fingerprints)
+        run: ctest --test-dir build --output-on-failure -R '^(saves|save_playon|save_compat|determinism)$'
+
   game-linux:
     name: Game (Linux, headless tour and autopilot)
     runs-on: ubuntu-24.04
