@@ -94,7 +94,7 @@ kindling_warnings(kindling_record)
 # engine's KINDLING_STRATA_REF below, so moving one never moves the other. A
 # local checkout: -DFETCHCONTENT_SOURCE_DIR_STRATA_BLOBSAVE=<path>.
 include(FetchContent)
-set(KINDLING_BLOBSAVE_REF "af5f0c72385f21e245e98d5dbbf6f93e41a21912" CACHE STRING
+set(KINDLING_BLOBSAVE_REF "30ce8cec23d712ba647e3896d012a93935d5ba15" CACHE STRING
     "Strata commit for modules/blobsave, the save container (a full commit SHA)")
 if(CMAKE_VERSION VERSION_LESS 3.18)
   # No SOURCE_SUBDIR before CMake 3.18: fetch the checkout, add just the module.

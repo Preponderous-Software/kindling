@@ -243,13 +243,20 @@ std::string savePath(const std::string& slot) { return slotFiles(slot).current; 
 std::string previousSavePath(const std::string& slot) { return slotFiles(slot).previous; }
 
 bool writeSave(const std::string& slot, const World& w, std::string* error) {
-    // Keep what was there as the previous save, then move the new one in. A
-    // damaged save never replaces a good previous one: it is discarded instead.
     const auto accepts = [](const std::vector<uint8_t>& bytes, std::string* why) {
         World check;
         return decodeSave(bytes, check, why);
     };
-    return blobsave::writeSlot(slotFiles(slot), encodeSave(w), accepts, blobsave::WritePolicy{}, error);
+    // Never write a save this game could not read back; check what reached the
+    // disk before it replaces anything (the new save is flushed to the disk
+    // before the rename, Strata's default); keep what was there as the previous
+    // save. A damaged save never replaces a good previous one: it is set aside
+    // as kindling.save.damaged instead (never deleted, in case it can be mended).
+    blobsave::WritePolicy policy;
+    policy.checkBeforeWrite = true;
+    policy.readBack = true;
+    policy.keepDamaged = true;
+    return blobsave::writeSlot(slotFiles(slot), encodeSave(w), accepts, policy, error);
 }
 
 LoadResult loadSave(const std::string& slot, World& out) {

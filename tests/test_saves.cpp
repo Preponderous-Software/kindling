@@ -145,6 +145,17 @@ int main(int argc, char** argv) {
     World j;
     CHECK(!decodeSave(junk, j, &why));
 
+    // Saving over a damaged save sets it aside as kindling.save.damaged, byte
+    // for byte, and the new save loads.
+    {
+        const std::vector<uint8_t> bad = readAll(savePath(slot.string()));
+        CHECK(writeSave(slot.string(), w, &why));
+        CHECK(readAll((slot / "kindling.save.damaged").string()) == bad);
+        World again;
+        r = loadSave(slot.string(), again);
+        CHECK(r.ok && !r.fromPrevious && fingerprint(again) == fingerprint(w));
+    }
+
     fs::remove_all(slot);
 
     // ---- saves from 0.1.2 (format 1) still load, and the game goes on from them.
