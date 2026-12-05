@@ -11,6 +11,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      deploy:
+        description: Deploy to the arcade (the scheduled Strata bump starts this with false)
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -26,6 +31,6 @@ jobs:
       game: kindling
       cmake-prefix: KINDLING
       cmake-args: -DKINDLING_WITH_STRATA=OFF -DKINDLING_WEB=ON -DKINDLING_WARNINGS_AS_ERRORS=ON
-      deploy: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && vars.ARCADE_ENABLED == 'true') }}
+      deploy: ${{ (github.event_name == 'workflow_dispatch' && inputs.deploy) || (github.event_name == 'push' && vars.ARCADE_ENABLED == 'true') }}
     secrets:
       ARCADE_TOKEN: ${{ secrets.ARCADE_TOKEN }}
