@@ -17,8 +17,8 @@ jobs:
     name: Prototypes and docs
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
@@ -73,7 +73,7 @@ jobs:
     name: Rules and tests (Linux)
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build the simulation and tests (no engine)
         run: |
           cmake -S . -B build -DKINDLING_WITH_STRATA=OFF -DKINDLING_WARNINGS_AS_ERRORS=ON
@@ -88,7 +88,7 @@ jobs:
     name: Save compatibility
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build the save code and its tests (no engine)
         run: |
           cmake -S . -B build -DKINDLING_WITH_STRATA=OFF -DKINDLING_WARNINGS_AS_ERRORS=ON
@@ -104,7 +104,7 @@ jobs:
       GALLIUM_DRIVER: llvmpipe
       __EGL_VENDOR_LIBRARY_FILENAMES: /usr/share/glvnd/egl_vendor.d/50_mesa.json
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install SDL3 build dependencies and Mesa
         run: |
           sudo apt-get update
@@ -126,7 +126,7 @@ jobs:
           ./build/kindling --headless --autopilot --frames frames --frame-every 1500 --reveal-frames reveal \
             --replay restoration.usda --width 640 --height 360 --playtest-out probe
           test -s restoration.usda
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       # --playtest-out (src/playtest/probe.h): the probe's core fields and one
@@ -156,7 +156,7 @@ jobs:
           git -C "$RUNNER_TEMP/usd-recorder" checkout --quiet "$USD_RECORDER_REF"
           python -m pip install --quiet numpy usd-core "$RUNNER_TEMP/usd-recorder"
           usd-recorder replay validate restoration.usda
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: tour-linux
           path: |
@@ -171,7 +171,7 @@ jobs:
     name: Game (Windows, MSVC)
     runs-on: windows-2022
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Configure
         run: cmake -S . -B build -A x64 -DKINDLING_WARNINGS_AS_ERRORS=ON
       - name: Build

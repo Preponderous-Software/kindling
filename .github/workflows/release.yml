@@ -76,7 +76,7 @@ jobs:
           fi
 
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ steps.resolve.outputs.ref }}
 
@@ -141,7 +141,7 @@ jobs:
       __EGL_VENDOR_LIBRARY_FILENAMES: /usr/share/glvnd/egl_vendor.d/50_mesa.json
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ needs.meta.outputs.ref }}
 
@@ -192,7 +192,7 @@ jobs:
           ls -l
 
       - name: Upload the package
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: Kindling-${{ env.VERSION }}-linux-x64
           path: |
@@ -211,7 +211,7 @@ jobs:
         shell: pwsh
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ needs.meta.outputs.ref }}
 
@@ -256,7 +256,7 @@ jobs:
           Get-ChildItem dist
 
       - name: Upload the package
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: Kindling-${{ env.VERSION }}-win-x64
           path: |
@@ -277,7 +277,7 @@ jobs:
       TAG: ${{ needs.meta.outputs.tag }}
     steps:
       - name: Download the packages
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           path: dist
           merge-multiple: true
