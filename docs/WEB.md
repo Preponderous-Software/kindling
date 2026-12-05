@@ -68,7 +68,7 @@ page shell, with the touch controls and the IndexedDB mount, is `web/shell.html`
 
 The page loads behind the Strata web kit's loading shell
 (`web/strata-kit/strata-loader.js`, vendored from Strata at the commit in
-`web/strata-kit/PIN`; `web/strata-kit/update.sh <sha>` re-vendors it). It shows
+`web/strata-kit/PIN`; `web/strata-kit/update.sh <sha or tag>` re-vendors it with the page glue listed in `web/strata-kit/SOURCES`, and CI runs `tools/check-strata-web.sh`). It shows
 the trailer's first frame (the one on <https://danielstephenson.dev/play>) as a blurred backdrop and real progress with the size ("0.5 of 1.4 MB"). The loader streams
 the `.wasm` and hands its bytes to the engine, so nothing downloads twice. If
 Kindling can't run (no WebGL 2, the renderer fails, the engine stops, a lost
