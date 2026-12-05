@@ -204,9 +204,11 @@
     syncing = true;
     FS.syncfs(false, function (err) {
       syncing = false;
-      $('saveNote').textContent = err ? 'Could not store the save in this browser' : 'Saved in this browser';
       if (err) console.warn('kindling: could not store the save: ' + err);
-      if (again) { again = false; flushSaves(); }
+      // A save made while this flush ran may not be in it: flush again, and
+      // let the note speak only for a flush that holds the latest save.
+      if (again) { again = false; flushSaves(); return; }
+      $('saveNote').textContent = err ? 'Could not store the save in this browser' : 'Saved in this browser';
     });
   }
 

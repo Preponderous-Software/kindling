@@ -182,12 +182,19 @@ function colourCount(png) {
   await page.screenshot({ path: path.join(outDir, 'kindling-moved.png'), timeout: 180000 });
 
   // Save, reload, and the player is where they were.
+  // The note may already say "Saved in this browser" from an autosave (every
+  // two minutes of play, so on a slow runner before this point): clear it, so
+  // that the wait below is for this save's own flush to IndexedDB, not an
+  // earlier one, and the reload cannot outrun it.
+  await page.evaluate(() => { document.getElementById('saveNote').textContent = ''; });
   await page.locator('#saveBtn').click();
+  // The click saves at once (the flush to IndexedDB follows): what was saved
+  // is what the game shows now.
+  const saved = await status();
   await page.waitForFunction(() => /Saved in this browser/.test(document.getElementById('saveNote').textContent), null,
     { timeout: 20000 }).catch(() => {});
   const note = await page.locator('#saveNote').innerText();
   if (!/Saved in this browser/.test(note) && !phone) await fail('the save note did not confirm: ' + note);
-  const saved = await status();
   await open();
   const back = await status();
   console.log(`after a reload: at (${back.x}, ${back.z}), tool ${back.tool}; message "${back.message}"`);
