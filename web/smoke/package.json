@@ -3,6 +3,6 @@
   "private": true,
   "description": "Headless Chromium smoke test for Kindling's browser build",
   "dependencies": {
-    "playwright": "1.61.1"
+    "playwright": "1.65.2"
   }
 }
