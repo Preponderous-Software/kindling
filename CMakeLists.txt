@@ -196,11 +196,17 @@ if(KINDLING_WEB)
     -lidbfs.js
     "-sEXPORTED_FUNCTIONS=_main,_kindling_look,_kindling_stick,_kindling_use,_kindling_press,_kindling_captured,_kindling_help,_kindling_skip_reveal,_kindling_save,_kindling_restart,_kindling_resize,_kindling_status"
     -sEXPORTED_RUNTIME_METHODS=ccall,cwrap,UTF8ToString,FS,IDBFS,addRunDependency,removeRunDependency
-    "--shell-file=${CMAKE_CURRENT_SOURCE_DIR}/web/shell.html"
-    # The save flush (window.StrataIdbfs), vendored from Strata's web kit.
-    "--pre-js=${CMAKE_CURRENT_SOURCE_DIR}/web/strata-kit/strata-idbfs.js")
-  set_property(TARGET kindling-web APPEND PROPERTY LINK_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/web/shell.html"
-    "${CMAKE_CURRENT_SOURCE_DIR}/web/strata-kit/strata-idbfs.js")
+    "--shell-file=${CMAKE_CURRENT_SOURCE_DIR}/web/shell.html")
+  set_property(TARGET kindling-web APPEND PROPERTY LINK_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/web/shell.html")
+  # The save flush (window.StrataIdbfs), vendored from Strata's web kit
+  # (web/strata-kit/SOURCES), built into the glue in its load order.
+  set(KINDLING_IDBFS_JS core.js adapters/emscripten-idbfs-sync.js adapters/dom-save-note.js
+    adapters/console-save-log.js service.js)
+  list(TRANSFORM KINDLING_IDBFS_JS PREPEND "${CMAKE_CURRENT_SOURCE_DIR}/web/strata-kit/strata-idbfs/")
+  foreach(js IN LISTS KINDLING_IDBFS_JS)
+    target_link_options(kindling-web PRIVATE "--pre-js=${js}")
+  endforeach()
+  set_property(TARGET kindling-web APPEND PROPERTY LINK_DEPENDS ${KINDLING_IDBFS_JS})
   # The loading shell (web/strata-kit, vendored from Strata) and its bridge go
   # inline into the page, with the download's size (web/strata_page.cmake).
   set_property(TARGET kindling-web APPEND PROPERTY LINK_DEPENDS

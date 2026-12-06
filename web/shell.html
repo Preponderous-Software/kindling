@@ -198,13 +198,13 @@
   }
 
   // ---- saves: /kindling-save lives in IndexedDB; each save is flushed at once
-  // (StrataIdbfs: web/strata-kit/strata-idbfs.js, vendored from Strata and
-  // built into the glue with --pre-js, so it is there by the first save). One
-  // flush at a time; saves made while one runs cost exactly one more, and the
-  // note speaks only for a flush that holds the latest save.
+  // (Strata's web kit save flush, web/strata-kit/strata-idbfs/, built into the
+  // glue with --pre-js, so it is there by the first save). One flush at a time;
+  // saves made while one runs cost exactly one more, and the note speaks only
+  // for a flush that holds the latest save.
   var saves = null;
   function flushSaves() {
-    if (!saves) saves = StrataIdbfs.flusher(FS, 'kindling', function (text) { $('saveNote').textContent = text; });
+    if (!saves) saves = StrataIdbfs.saveFlusher(FS, 'kindling', 'saveNote');
     saves.flush();
   }
 
