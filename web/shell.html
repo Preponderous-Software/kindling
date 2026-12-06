@@ -198,18 +198,14 @@
   }
 
   // ---- saves: /kindling-save lives in IndexedDB; each save is flushed at once
-  var syncing = false, again = false;
+  // (Strata's web kit save flush, web/strata-kit/strata-idbfs/, built into the
+  // glue with --pre-js, so it is there by the first save). One flush at a time;
+  // saves made while one runs cost exactly one more, and the note speaks only
+  // for a flush that holds the latest save.
+  var saves = null;
   function flushSaves() {
-    if (syncing) { again = true; return; }
-    syncing = true;
-    FS.syncfs(false, function (err) {
-      syncing = false;
-      if (err) console.warn('kindling: could not store the save: ' + err);
-      // A save made while this flush ran may not be in it: flush again, and
-      // let the note speak only for a flush that holds the latest save.
-      if (again) { again = false; flushSaves(); return; }
-      $('saveNote').textContent = err ? 'Could not store the save in this browser' : 'Saved in this browser';
-    });
+    if (!saves) saves = StrataIdbfs.saveFlusher(FS, 'kindling', 'saveNote');
+    saves.flush();
   }
 
   // ---- the page's view of the game

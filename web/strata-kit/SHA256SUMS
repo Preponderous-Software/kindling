@@ -2,3 +2,8 @@ c4079c74093525b25dac4fcac7c4d56976f1d1e03ef5239a5f873878d0119eb6  web/strata-kit
 8e3fc647b4775773eabc147e564ffbddd0653b252eff96c5432213ee362798df  web/strata-kit/LICENSE
 1fa6c5d217159d8e390a51634d98b86f95854ed93de61bafd2ed309d5639ae14  web/strata-boot.js
 df04206fe92c297bf20316b7f6fc894cd80bb730456a00d40ffbfb479e4121ea  web/strata_page.cmake
+d38397c658531262548f504f50e1532591a7a314e1f1ca44222b91308e211245  web/strata-kit/strata-idbfs/core.js
+b46cfd1c14be8b0ff5cfc32a3618f14047fd4991daa9573447eeae77477e4b85  web/strata-kit/strata-idbfs/adapters/emscripten-idbfs-sync.js
+c5aa2d6c013698bcffc1c6bda176e2757145542bc96adaa1c0464f28f55d6118  web/strata-kit/strata-idbfs/adapters/dom-save-note.js
+ae6dd2cfb067a1da976e8869a723257ea0f5e1b4897d409e0eae1f967d4aa7f2  web/strata-kit/strata-idbfs/adapters/console-save-log.js
+0523592b7d7d603d03f6e3a4f22c6b1d947d2567f6b3146f3eddda18d07fbf35  web/strata-kit/strata-idbfs/service.js
