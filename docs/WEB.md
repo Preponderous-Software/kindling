@@ -96,6 +96,9 @@ stick) and looking turns them, that the pointer lock is taken and given back (de
 tool can be taken (a number key, or the tool bar), that a save survives a reload, that the loading
 shell finishes, and that without WebGL 2 the shell says why and the engine never downloads. It
 uploads its screenshots.
+The harness around these checks (Chromium, `fail`, `open`, `status`, `until`, `colourCount` and the
+loading shell's checks) is Strata's web kit `smoke/`, vendored in `web/strata-kit/smoke/` through
+`web/strata-kit/SOURCES`; `smoke.cjs` keeps only Kindling's own checks.
 
 Headless Chromium fakes mouse movement under the pointer lock (it jumps to the cursor and back),
 so the smoke test looks through the same call the page's mouse handler makes; how the mouse feels

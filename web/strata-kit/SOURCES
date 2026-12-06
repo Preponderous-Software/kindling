@@ -16,3 +16,13 @@ web/strata-kit/strata-idbfs/adapters/emscripten-idbfs-sync.js Preponderous-Softw
 web/strata-kit/strata-idbfs/adapters/dom-save-note.js        Preponderous-Software/strata@6bd8ee818f7c667c31bbe8c79074a74371eecba8:web/kit/strata-idbfs/adapters/dom-save-note.js
 web/strata-kit/strata-idbfs/adapters/console-save-log.js     Preponderous-Software/strata@6bd8ee818f7c667c31bbe8c79074a74371eecba8:web/kit/strata-idbfs/adapters/console-save-log.js
 web/strata-kit/strata-idbfs/service.js                       Preponderous-Software/strata@6bd8ee818f7c667c31bbe8c79074a74371eecba8:web/kit/strata-idbfs/service.js
+# The browser smoke harness web/smoke/smoke.cjs runs on (Strata's web kit smoke/,
+# strata#135): the runtime files service.cjs requires.
+web/strata-kit/smoke/service.cjs                             Preponderous-Software/strata@82df71a821c4918cf8fb918525e75a1d7e1603a3:web/kit/smoke/service.cjs
+web/strata-kit/smoke/core/args.cjs                           Preponderous-Software/strata@82df71a821c4918cf8fb918525e75a1d7e1603a3:web/kit/smoke/core/args.cjs
+web/strata-kit/smoke/core/png.cjs                            Preponderous-Software/strata@82df71a821c4918cf8fb918525e75a1d7e1603a3:web/kit/smoke/core/png.cjs
+web/strata-kit/smoke/core/poll.cjs                           Preponderous-Software/strata@82df71a821c4918cf8fb918525e75a1d7e1603a3:web/kit/smoke/core/poll.cjs
+web/strata-kit/smoke/checks/loader.cjs                       Preponderous-Software/strata@82df71a821c4918cf8fb918525e75a1d7e1603a3:web/kit/smoke/checks/loader.cjs
+web/strata-kit/smoke/adapters/playwright-browser.cjs         Preponderous-Software/strata@82df71a821c4918cf8fb918525e75a1d7e1603a3:web/kit/smoke/adapters/playwright-browser.cjs
+web/strata-kit/smoke/adapters/fs-artifacts.cjs               Preponderous-Software/strata@82df71a821c4918cf8fb918525e75a1d7e1603a3:web/kit/smoke/adapters/fs-artifacts.cjs
+web/strata-kit/smoke/adapters/playwright-loader-probe.cjs    Preponderous-Software/strata@82df71a821c4918cf8fb918525e75a1d7e1603a3:web/kit/smoke/adapters/playwright-loader-probe.cjs

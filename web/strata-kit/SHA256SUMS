@@ -7,3 +7,11 @@ b46cfd1c14be8b0ff5cfc32a3618f14047fd4991daa9573447eeae77477e4b85  web/strata-kit
 c5aa2d6c013698bcffc1c6bda176e2757145542bc96adaa1c0464f28f55d6118  web/strata-kit/strata-idbfs/adapters/dom-save-note.js
 ae6dd2cfb067a1da976e8869a723257ea0f5e1b4897d409e0eae1f967d4aa7f2  web/strata-kit/strata-idbfs/adapters/console-save-log.js
 0523592b7d7d603d03f6e3a4f22c6b1d947d2567f6b3146f3eddda18d07fbf35  web/strata-kit/strata-idbfs/service.js
+551a4c02d86d54f638b7b374f765e83ed1b69093e2e6b567caf17644fca12d16  web/strata-kit/smoke/service.cjs
+d38a7cdbbf7bc69f5278b7d8671e068c250b6c2ed5ac79b0d524ec8f1a96cdc8  web/strata-kit/smoke/core/args.cjs
+e23ea182af545de6f90f0ff1b4ccd8344332db72e31adc1ae20158451c8596d0  web/strata-kit/smoke/core/png.cjs
+19ec2535718db3692f524988b088ee6561fd7ab46136b7585ff9056b0d25147d  web/strata-kit/smoke/core/poll.cjs
+e71f366d1afc05124094080728562ebfd19df66bbf8120fd92b58d8a1744e2c5  web/strata-kit/smoke/checks/loader.cjs
+9b50ad683c96fe4bfc255a91cae2ebfb91e5e3f8c8e6e2b08e688d585af9e1f7  web/strata-kit/smoke/adapters/playwright-browser.cjs
+1c5461a071983d554849835857b551cd04496d5348c75207d7bf7c0c2723112d  web/strata-kit/smoke/adapters/fs-artifacts.cjs
+a7f33b57e401ef1af0bff6e6747716675f514c298cbadd27eb0ad06ddc850aee  web/strata-kit/smoke/adapters/playwright-loader-probe.cjs
