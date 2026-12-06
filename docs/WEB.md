@@ -27,7 +27,9 @@ before a byte of a save is read, a new save is written to a temporary file and m
 and the save it replaces is kept as the previous save, loaded instead if the current one is
 damaged. The page mounts `/kindling-save` on IndexedDB (Emscripten's IDBFS), reads it before the
 game starts, and flushes it to IndexedDB after every save. If the browser refuses to store it, the
-page says "Could not store the save in this browser".
+page says "Could not store the save in this browser". The flush is Strata's web kit
+save flush (`web/strata-kit/strata-idbfs.js`, vendored through `web/strata-kit/SOURCES`): one
+flush at a time, and the note speaks only for a flush that holds the latest save.
 
 Saves belong to the page's origin, so they stay with `kindling.play.danielstephenson.dev` in that
 browser. Clearing the site's data deletes them. A browser save and a desktop save are the same

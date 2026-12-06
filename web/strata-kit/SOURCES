@@ -9,3 +9,6 @@ web/strata-kit/LICENSE               strata:LICENSE
 # instantiateWasm around the module it compiled while streaming (v0.10.0+).
 web/strata-boot.js                   Preponderous-Software/orrery@88d90ec65bd16bac63dbd23034d9b9267afca704:web/strata-boot.js
 web/strata_page.cmake                Preponderous-Software/orrery@8d2c090d3e21c75a3a696f6eb1c016eef2e1ef79:web/strata_page.cmake
+# The IndexedDB save flush (window.StrataIdbfs), built into the glue with --pre-js;
+# pinned on its own so web/strata-kit/PIN keeps following the engine pin.
+web/strata-kit/strata-idbfs.js       Preponderous-Software/strata@0015a6305fc893db1c46058428629a98212d2716:web/kit/strata-idbfs.js
