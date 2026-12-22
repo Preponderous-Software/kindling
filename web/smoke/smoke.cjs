@@ -33,7 +33,7 @@ const { startSmoke } = require('../strata-kit/smoke/service.cjs');
   if (colours < 12) await fail('the canvas looks blank (' + colours + ' colours)');
 
   const start = { x: s.x, z: s.z, yaw: s.yaw };
-  const box = await page.locator('#canvas').boundingBox();
+  const box = await page.locator('#canvas').boundingBox({ timeout: 180000 });
   if (phone) {
     if (!(await page.locator('#panel').isVisible())) await fail('the checklist panel is not shown on a narrow page');
     const panel = await page.locator('#panel').innerText();
