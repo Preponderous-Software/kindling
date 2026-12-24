@@ -97,6 +97,7 @@ private:
     float yaw_ = 0, pitch_ = 0;
     float stickForward_ = 0, stickStrafe_ = 0;
     Aim aim_;
+    bool touched_ = false;  // the player has looked, moved or pressed something in this world
     double clock_ = 0, lastSave_ = 0, pending_ = 0;
     bool revealed_ = false;
     bool compact_ = false;

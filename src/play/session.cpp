@@ -94,6 +94,7 @@ void Session::restart() {
     w_ = newWorld(options_.seed);
     yaw_ = w_.player.yaw;
     pitch_ = w_.player.pitch;
+    touched_ = false;
     scene_.sync(w_);
     scene_.reloadGrime(w_);
     revealed_ = false;
@@ -221,7 +222,11 @@ void Session::step() {
             in.rotate = rotatePressed_;
             in.toggleLantern = lanternPressed_;
             aim_ = aimFor(scene_, w_);
-            in.aim = aim_;
+            // The Survey counts what the player looks at, so what the first view
+            // happens to point at waits for them to do something.
+            touched_ = touched_ || in.forward != 0 || in.strafe != 0 || in.use || in.interact || in.toggleLantern ||
+                       in.rotate != 0 || in.selectTool >= 0 || yaw_ != w_.player.yaw || pitch_ != w_.player.pitch;
+            if (touched_) in.aim = aim_;
         }
         // A key pressed and released between two frames still counts for one tick.
         std::fill(std::begin(tapped_), std::end(tapped_), false);
